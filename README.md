@@ -12,7 +12,7 @@ Creates `ai-monitoring-secrets` and installs PostgreSQL. **Run this first** amon
 
 ## Deploy via PR comment
 
-`/deploy aks` or `/deploy openshift` on any PR.
+`/deploy aks` or `/deploy openshift` on any PR
 
 ## Required GitHub secrets
 
