@@ -1,0 +1,33 @@
+# PostgreSQL Helm values for AI Monitoring
+# Install: helm install postgres bitnami/postgresql -n ai-monitoring -f deployments/postgres-values.yaml
+
+fullnameOverride: postgres
+
+image:
+  registry: docker.io
+  repository: bitnamilegacy/postgresql
+  tag: "17.6.0-debian-12-r4"
+
+auth:
+  existingSecret: ai-monitoring-secrets
+  secretKeys:
+    adminPasswordKey: postgres-password
+    userPasswordKey: password
+  username: admin
+  database: ai_monitoring
+
+primary:
+  initdb:
+    scripts:
+      01-create-schemas.sql: |
+        CREATE SCHEMA IF NOT EXISTS auth_service;
+        CREATE SCHEMA IF NOT EXISTS log_service;
+        CREATE SCHEMA IF NOT EXISTS alert_service;
+        CREATE SCHEMA IF NOT EXISTS ml_service;
+  resources:
+    limits:
+      cpu: 500m
+      memory: 512Mi
+    requests:
+      cpu: 50m
+      memory: 256Mi
